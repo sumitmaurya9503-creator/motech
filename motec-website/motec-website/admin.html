@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Motec Autos · Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b0c0e;--ink2:#14161a;--ink3:#1d2025;--paper:#f4f0ea;--line:#e2dbcf;--mute:#6b717a;--acc:#ff4b2b;--ok:#1fb86a;--r:16px;--display:'Bricolage Grotesque',Inter,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--paper);color:#16181c;-webkit-font-smoothing:antialiased;min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.02em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:999px;font-weight:600;font-size:14px;transition:.2s;white-space:nowrap}
+.btn.pri{background:var(--acc);color:#fff}.btn.pri:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn.dk{background:var(--ink);color:#fff}
+.btn.ln{border:1px solid #cfc7ba;background:#fff}.btn.ln:hover{border-color:#111}
+.btn.sm{height:36px;padding:0 14px;font-size:13px}
+.btn.dg{color:#c62828;border:1px solid #efc4c4;background:#fff}
+input,select,textarea{width:100%;height:46px;border-radius:12px;border:1px solid #d6cfc2;background:#fff;padding:0 14px;font:inherit;font-size:15px;outline:none;transition:border .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(255,75,43,.15)}
+textarea{height:110px;padding:12px 14px;resize:vertical}
+label.f{display:block;margin-bottom:14px}
+label.f span{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);font-weight:600;margin-bottom:6px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+/* login */
+#login{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(50% 50% at 80% 10%,rgba(255,75,43,.25),transparent),var(--ink)}
+.lcard{width:min(420px,100%);background:#fff;border-radius:28px;padding:36px;box-shadow:0 40px 80px -30px #000}
+.logo{display:flex;align-items:center;gap:10px;font:800 22px var(--display);margin-bottom:22px}
+.logo svg{width:36px;height:36px}
+.lcard h1{font-size:30px;margin-bottom:6px}
+.lcard p{color:var(--mute);font-size:14px;margin-bottom:22px}
+.err{color:#c62828;font-size:13px;min-height:18px;margin:-4px 0 10px}
+/* app */
+#app{display:none}
+.top{position:sticky;top:0;z-index:20;background:var(--ink);color:#fff}
+.top .in{max-width:1200px;margin:auto;padding:14px 24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.top .logo{margin:0;color:#fff;font-size:20px}
+.top .sp{flex:1}
+.sn{display:flex;gap:2px;flex-wrap:wrap}
+.sn a{color:#cfd3d8;font-size:13px;padding:8px 14px;border-radius:999px;text-decoration:none;transition:.2s;white-space:nowrap}
+.sn a:hover{background:rgba(255,255,255,.12);color:#fff}
+@media(max-width:1000px){.sn{order:5;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}}
+.top .btn.ln{background:transparent;border-color:rgba(255,255,255,.25);color:#fff}
+.top .btn.ln:hover{background:#fff;color:#000}
+main{max-width:1200px;margin:auto;padding:30px 24px 80px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:26px}
+.stat{background:#fff;border-radius:var(--r);padding:20px}
+.stat b{display:block;font:800 34px var(--display);letter-spacing:-.03em}
+.stat span{font-size:13px;color:var(--mute)}
+.bar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px;align-items:center}
+.bar input{max-width:320px;border-radius:999px;height:44px}
+.bar select{width:auto;border-radius:999px;height:44px;min-width:140px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.card{background:#fff;border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line)}
+.card.sold{opacity:.7}
+.pic{position:relative;aspect-ratio:16/10;background:linear-gradient(140deg,#1c2026,#2c313a);display:grid;place-items:center}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pic svg{width:60%}
+.badge{position:absolute;top:10px;left:10px;z-index:2;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:#ffb020;color:#111}
+.badge.s{background:#111;color:#fff;left:auto;right:10px}
+.badge.n{left:auto;right:10px;background:#fff}
+.cb{padding:16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.cb h3{font-size:17px;line-height:1.25}
+.meta{font-size:13px;color:var(--mute)}
+.price{font:800 24px var(--display)}
+.act{display:flex;gap:8px;margin-top:auto;flex-wrap:wrap}
+.empty{grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--mute);background:#fff;border-radius:var(--r)}
+.note{background:#fff7e6;border:1px solid #f1d9a3;border-radius:12px;padding:14px 16px;font-size:13px;color:#6b5314;margin-bottom:22px;line-height:1.5}
+/* drawer */
+#ov{position:fixed;inset:0;background:rgba(10,10,12,.55);backdrop-filter:blur(4px);z-index:50;display:none;justify-content:flex-end}
+#ov.on{display:flex}
+.dr{width:min(620px,100%);height:100%;background:var(--paper);overflow:auto;padding:28px;animation:sl .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes sl{from{transform:translateX(40px);opacity:0}}
+.dr h2{font-size:28px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center}
+.x{width:38px;height:38px;border-radius:50%;border:1px solid #cfc7ba;font-size:18px}
+.drop{border:2px dashed #cdc5b7;border-radius:var(--r);padding:26px;text-align:center;color:var(--mute);background:#fff;transition:.2s;cursor:pointer;margin-bottom:12px}
+.drop.on,.drop:hover{border-color:var(--acc);background:#fff4f1;color:#111}
+.drop b{display:block;color:#111;font-size:15px;margin-bottom:2px}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-bottom:16px}
+.th{position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#ddd}
+.th img{width:100%;height:100%;object-fit:cover}
+.th .cv{position:absolute;left:6px;top:6px;background:var(--acc);color:#fff;font-size:10px;font-weight:700;padding:3px 8px;border-radius:999px;letter-spacing:.05em}
+.th .tb{position:absolute;inset:auto 6px 6px 6px;display:flex;gap:6px}
+.th .tb button{flex:1;height:26px;border-radius:8px;background:rgba(0,0,0,.7);color:#fff;font-size:11px}
+.foot{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;position:sticky;bottom:-28px;background:var(--paper);padding:14px 0 6px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);background:#111;color:#fff;padding:12px 20px;border-radius:999px;font-size:14px;opacity:0;transition:.35s;z-index:99;pointer-events:none}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:800px){.stats{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:1fr 1fr}.top .in{padding:12px 16px}main{padding:20px 16px 80px}.dr{padding:20px}}
+@media(max-width:480px){.grid2,.grid3{grid-template-columns:1fr}.top .btn span{display:none}}
+</style>
+</head>
+<body>
+
+<section id="login">
+<form class="lcard" id="lform">
+<div class="logo"><svg viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="11" fill="#ff4b2b"/><path d="M9 28V12l7 9 7-9v16M27 12h5M27 20h4M27 28h5" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Motec Autos</div>
+<h1 id="lt">Admin sign in</h1>
+<p id="ls">Enter your passcode to manage your stock.</p>
+<label class="f"><span>Passcode</span><input id="pw" type="password" autocomplete="current-password" required minlength="4"></label>
+<label class="f" id="pw2w" style="display:none"><span>Confirm passcode</span><input id="pw2" type="password" autocomplete="new-password"></label>
+<div class="err" id="lerr"></div>
+<button class="btn pri" style="width:100%" id="lbtn">Sign in</button>
+<a href="index.html" style="display:block;text-align:center;margin-top:16px;font-size:13px;color:#6b717a;text-decoration:none">← Back to website</a>
+</form>
+</section>
+
+<div id="app">
+<div class="top"><div class="in">
+<div class="logo"><svg viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="11" fill="#ff4b2b"/><path d="M9 28V12l7 9 7-9v16M27 12h5M27 20h4M27 28h5" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Stock admin</div>
+<nav class="sn" aria-label="Website">
+  <a href="index.html">Home</a><a href="cars.html">All Cars</a><a href="mot.html">MOT Centre</a><a href="studio.html">Car Studio</a><a href="about.html">About Us</a><a href="contact.html">Contact Us</a>
+</nav>
+<span class="sp"></span>
+<button class="btn ln sm" id="exp">Export</button>
+<button class="btn ln sm" id="imp">Import</button>
+<input type="file" id="impf" accept="application/json" hidden>
+<button class="btn ln sm" id="lock">Lock</button>
+</div></div>
+<main>
+<div class="note"><b>How this works:</b> cars you add are saved in this browser and appear on the website when it is opened in the same browser. To publish the same stock on other devices, use <b>Export</b> to download a backup file and <b>Import</b> it elsewhere. A hosted version with a real database can be added later so every visitor sees changes instantly.</div>
+<div class="stats">
+  <div class="stat"><b id="sLive">0</b><span>Cars live on site</span></div>
+  <div class="stat"><b id="sSold">0</b><span>Marked as sold</span></div>
+  <div class="stat"><b id="sVal">£0</b><span>Value of live stock</span></div>
+  <div class="stat"><b id="sMem">0 KB</b><span>Browser storage used</span></div>
+</div>
+<div class="bar">
+  <input id="q" type="search" placeholder="Search make or model…">
+  <select id="filt"><option value="">All cars</option><option value="live">Live</option><option value="sold">Sold</option></select>
+  <span style="flex:1"></span>
+  <button class="btn pri" id="add">+ Add a car</button>
+</div>
+<div class="list" id="list"></div>
+</main>
+</div>
+
+<div id="ov"><form class="dr" id="form">
+<h2><span id="ft">Add a car</span><button type="button" class="x" id="cx" aria-label="Close">×</button></h2>
+<label class="f"><span>Title *</span><input id="t" required placeholder="e.g. Ford Fiesta 1.25 Zetec 5dr"></label>
+<div class="grid2">
+<label class="f"><span>Make *</span><input id="mk" list="mks" required placeholder="Ford"><datalist id="mks"></datalist></label>
+<label class="f"><span>Year</span><input id="yr" type="number" min="1950" max="2030" placeholder="2018"></label>
+</div>
+<div class="grid2">
+<label class="f"><span>Price (£) *</span><input id="p" type="number" min="0" required placeholder="3995"></label>
+<label class="f"><span>Mileage *</span><input id="mi" type="number" min="0" required placeholder="54000"></label>
+</div>
+<div class="grid3">
+<label class="f"><span>Fuel</span><select id="f"><option>Petrol</option><option>Diesel</option><option>Hybrid</option><option>Electric</option></select></label>
+<label class="f"><span>Gearbox</span><select id="g"><option>Manual</option><option>Automatic</option></select></label>
+<label class="f"><span>Label</span><select id="tag"><option value="">None</option><option value="low">Low mileage</option><option value="deal">Great price</option></select></label>
+</div>
+<label class="f"><span>Description</span><textarea id="desc" placeholder="MOT, service history, owners, extras…"></textarea></label>
+<label class="f"><span>Link to existing listing (optional)</span><input id="u" type="url" placeholder="https://motecauto.co.uk/listing/…"></label>
+<div class="drop" id="drop"><b>Drop photos here or click to choose</b>Up to 10 photos · the first one is the cover · resized automatically</div>
+<input type="file" id="files" accept="image/*" multiple hidden>
+<div class="thumbs" id="thumbs"></div>
+<div class="foot"><button type="button" class="btn ln" id="cancel">Cancel</button><button class="btn pri">Save car</button></div>
+</form></div>
+<div id="toast"></div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const KEY='motec_cars',PK='motec_admin';
+const SEED=[
+{t:'SEAT Leon SE Copa CR TDI S-A Automatic Euro5',mk:'SEAT',mi:184999,f:'Diesel',g:'Automatic',p:2495,u:'seat-leon-se-copa-cr-tdi-s-a-automatic-euro5/'},
+{t:'Iveco Daily 50 C15 Platform Lift',mk:'Iveco',mi:40694,f:'Diesel',g:'Manual',p:3995,u:'iveco-daily-50-c15-platform-lift/',tag:'low'},
+{t:'Ford Transit 2.2 TDCi 85 PS Low Roof Van',mk:'Ford',mi:144000,f:'Diesel',g:'Manual',p:3995,u:'ford-transit-2-2-tdci-85-ps-low-roof-van/'},
+{t:'Vauxhall Combo 1700 1.3 CDTi 16V Van 75 PS',mk:'Vauxhall',mi:57000,f:'Diesel',g:'Manual',p:2695,u:'vauxhall-combo1700-1-3-cdti-16-v-van-75-ps/'},
+{t:'Jaguar X-Type SD 2.2',mk:'Jaguar',mi:147999,f:'Diesel',g:'Manual',p:2395,u:'jaguar-x-type-sd-2-2/'},
+{t:'Peugeot 208 Allure e-HDi Automatic Euro5 (new cambelt & water pump)',mk:'Peugeot',mi:126000,f:'Diesel',g:'Automatic',p:3495,u:'peugeot-208-allure-e-hdi-s_a-automatic-euro5/'},
+{t:'Fiat Panda Twin Air 4×4 Euro 6',mk:'Fiat',mi:90999,f:'Petrol',g:'Manual',p:4295,u:'fiat-panda-twin-air-4x4-euro-6/',tag:'deal'},
+{t:'Renault Twingo 1.2 16V Pzaz, very low miles',mk:'Renault',mi:16000,f:'Petrol',g:'Manual',p:2995,u:'renault-twingo-1-2-16-v-pzaz/',tag:'low'},
+{t:'Citroen C1 Feel Euro 5',mk:'Citroen',mi:53000,f:'Petrol',g:'Manual',p:4295,u:'citroen-c1/',tag:'low'},
+{t:'Fiat Panda 0.9 Waze Edition Twinair 4×4 5dr (2019)',mk:'Fiat',mi:97000,f:'Petrol',g:'Manual',p:3995,u:'fiat-panda/',tag:'deal'},
+{t:'Morris 1000 2 Door',mk:'Morris',mi:53000,f:'Petrol',g:'Manual',p:5495,u:'morris-1000-2-door/',tag:'low'}];
+const MAKES=['Audi','BMW','Citroen','Fiat','Ford','Honda','Hyundai','Jaguar','Kia','Land Rover','Mazda','Mercedes Benz','Mini','Nissan','Peugeot','Porsche','Renault','SEAT','Skoda','Toyota','Vauxhall','Volkswagen','Volvo'];
+MAKES.forEach(m=>$('#mks').append(new Option(m)));
+const sil='<svg viewBox="0 0 200 80" fill="#e9e5de"><path d="M8 56 L16 45 Q22 38 34 36 L64 31 Q78 13 102 12 L130 14 Q148 17 158 32 L184 38 Q194 40 196 50 L197 57 Q197 61 191 61 L10 61 Z"/><circle cx="52" cy="60" r="12" fill="#14161a" stroke="#e9e5de" stroke-width="3"/><circle cx="152" cy="60" r="12" fill="#14161a" stroke="#e9e5de" stroke-width="3"/></svg>';
+const fmt=n=>(+n).toLocaleString('en-GB');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function load(){try{const j=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(j))return j}catch(e){}return SEED.map((s,i)=>({id:'s'+i,imgs:[],...s}))}
+let cars=load(),editing=null,photos=[];
+function save(){try{localStorage.setItem(KEY,JSON.stringify(cars));return true}catch(e){toast('Storage is full. Remove some photos or cars, then export a backup.');return false}}
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2800)}
+/* auth (convenience lock only: not real security) */
+async function hash(s){if(crypto&&crypto.subtle){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('motec:'+s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}let h=5381;for(const c of 'motec:'+s)h=((h<<5)+h+c.charCodeAt(0))|0;return 'x'+h}
+const first=!localStorage.getItem(PK);
+if(first){$('#lt').textContent='Create your passcode';$('#ls').textContent='First visit: choose a passcode (at least 4 characters) to protect the admin page.';$('#pw2w').style.display='block';$('#pw2').required=true;$('#lbtn').textContent='Save passcode & enter'}
+function enter(){$('#login').style.display='none';$('#app').style.display='block';sessionStorage.setItem('motec_in','1');draw()}
+$('#lform').onsubmit=async e=>{e.preventDefault();const p=$('#pw').value;
+if(first){if(p!==$('#pw2').value){$('#lerr').textContent='Passcodes do not match.';return}localStorage.setItem(PK,await hash(p));enter()}
+else if(await hash(p)===localStorage.getItem(PK))enter();else{$('#lerr').textContent='Incorrect passcode.';$('#pw').select()}};
+if(!first&&sessionStorage.getItem('motec_in'))enter();
+$('#lock').onclick=()=>{sessionStorage.removeItem('motec_in');location.reload()};
+/* list */
+function draw(){
+const q=$('#q').value.trim().toLowerCase(),fl=$('#filt').value;
+const l=cars.filter(c=>(!q||(c.t+' '+c.mk).toLowerCase().includes(q))&&(!fl||(fl==='sold')===!!c.sold));
+const live=cars.filter(c=>!c.sold);
+$('#sLive').textContent=live.length;$('#sSold').textContent=cars.length-live.length;$('#sVal').textContent='£'+fmt(live.reduce((a,c)=>a+(+c.p||0),0));
+$('#sMem').textContent=Math.round(JSON.stringify(cars).length/1024)+' KB';
+$('#list').innerHTML=l.length?l.map(c=>`<article class="card ${c.sold?'sold':''}"><div class="pic">${c.imgs&&c.imgs[0]?`<img src="${c.imgs[0]}" alt="">`:sil}${c.tag?`<span class="badge">${c.tag==='deal'?'Great price':'Low mileage'}</span>`:''}${c.sold?'<span class="badge s">Sold</span>':(c.imgs&&c.imgs.length?`<span class="badge n">${c.imgs.length} photo${c.imgs.length>1?'s':''}</span>`:'')}</div>
+<div class="cb"><h3>${esc(c.t)}</h3><div class="meta">${c.yr?esc(c.yr)+' · ':''}${fmt(c.mi)} miles · ${esc(c.f)} · ${esc(c.g)}</div><div class="price">£${fmt(c.p)}</div>
+<div class="act"><button class="btn ln sm" data-a="edit" data-id="${c.id}">Edit</button><button class="btn ln sm" data-a="sold" data-id="${c.id}">${c.sold?'Mark available':'Mark sold'}</button><button class="btn dg sm" data-a="del" data-id="${c.id}">Delete</button></div></div></article>`).join(''):'<div class="empty">No cars found. Click “Add a car” to upload your first one.</div>'}
+$('#q').oninput=draw;$('#filt').onchange=draw;
+$('#list').onclick=e=>{const b=e.target.closest('button[data-a]');if(!b)return;const c=cars.find(x=>x.id===b.dataset.id);if(!c)return;
+if(b.dataset.a==='edit')openForm(c);
+else if(b.dataset.a==='sold'){c.sold=!c.sold;save();draw();toast(c.sold?'Marked as sold, hidden from the website.':'Back on the website.')}
+else if(confirm('Delete “'+c.t+'”? This cannot be undone.')){cars=cars.filter(x=>x!==c);save();draw();toast('Car deleted.')}};
+/* form */
+const F=id=>$('#'+id);
+function openForm(c){editing=c||null;$('#ft').textContent=c?'Edit car':'Add a car';
+F('t').value=c?.t||'';F('mk').value=c?.mk||'';F('yr').value=c?.yr||'';F('p').value=c?.p??'';F('mi').value=c?.mi??'';F('f').value=c?.f||'Petrol';F('g').value=c?.g||'Manual';F('tag').value=c?.tag||'';F('desc').value=c?.desc||'';F('u').value=c?.u&&c.u.startsWith('http')?c.u:'';
+photos=[...(c?.imgs||[])];thumbs();$('#ov').classList.add('on');document.body.style.overflow='hidden';$('.dr').scrollTop=0}
+function closeForm(){$('#ov').classList.remove('on');document.body.style.overflow=''}
+$('#add').onclick=()=>openForm();$('#cx').onclick=closeForm;$('#cancel').onclick=closeForm;
+$('#ov').onclick=e=>{if(e.target.id==='ov')closeForm()};
+addEventListener('keydown',e=>{if(e.key==='Escape')closeForm()});
+function thumbs(){$('#thumbs').innerHTML=photos.map((p,i)=>`<div class="th"><img src="${p}" alt="">${i===0?'<span class="cv">COVER</span>':''}<div class="tb">${i?`<button type="button" data-c="${i}">Cover</button>`:''}<button type="button" data-r="${i}">Remove</button></div></div>`).join('')}
+$('#thumbs').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.r!==undefined)photos.splice(+b.dataset.r,1);else if(b.dataset.c!==undefined){const[p]=photos.splice(+b.dataset.c,1);photos.unshift(p)}thumbs()};
+function resize(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),i=new Image();i.onload=()=>{const M=1200,s=Math.min(1,M/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*s);c.height=Math.round(i.height*s);c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.76))};i.onerror=()=>{URL.revokeObjectURL(u);rej()};i.src=u})}
+async function addFiles(fl){const arr=[...fl].filter(f=>f.type.startsWith('image/'));for(const f of arr){if(photos.length>=10){toast('Maximum 10 photos per car.');break}try{photos.push(await resize(f))}catch(e){toast('Could not read '+f.name)}}thumbs()}
+const drop=$('#drop');drop.onclick=()=>$('#files').click();$('#files').onchange=e=>{addFiles(e.target.files);e.target.value=''};
+['dragenter','dragover'].forEach(v=>drop.addEventListener(v,e=>{e.preventDefault();drop.classList.add('on')}));
+['dragleave','drop'].forEach(v=>drop.addEventListener(v,e=>{e.preventDefault();drop.classList.remove('on')}));
+drop.addEventListener('drop',e=>addFiles(e.dataTransfer.files));
+$('#form').onsubmit=e=>{e.preventDefault();
+const d={t:F('t').value.trim(),mk:F('mk').value.trim(),yr:F('yr').value?+F('yr').value:'',p:+F('p').value,mi:+F('mi').value,f:F('f').value,g:F('g').value,tag:F('tag').value,desc:F('desc').value.trim(),u:F('u').value.trim(),imgs:[...photos]};
+if(editing&&editing.u&&!editing.u.startsWith('http')&&!d.u)d.u=editing.u;
+const backup=JSON.stringify(cars);
+if(editing)Object.assign(editing,d);else cars.unshift({id:'c'+Date.now(),sold:false,...d});
+if(!save()){cars=JSON.parse(backup);return}
+closeForm();draw();toast(editing?'Car updated.':'Car added, it is now on the website.')};
+/* export / import */
+$('#exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(cars)],{type:'application/json'}));a.download='motec-cars-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+$('#imp').onclick=()=>$('#impf').click();
+$('#impf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const j=JSON.parse(await f.text());if(!Array.isArray(j)||j.some(c=>!c||typeof c.t!=='string'))throw 0;if(!confirm('Replace the current '+cars.length+' cars with '+j.length+' from this file?'))return;const bk=cars;cars=j.map((c,i)=>({id:c.id||'i'+Date.now()+i,imgs:[],...c}));if(!save())cars=bk;draw();toast('Imported '+cars.length+' cars.')}catch(err){toast('That file is not a valid Motec backup.')}};
+})();
+</script>
+</body>
+</html>
